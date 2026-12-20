@@ -1,9 +1,8 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="generator" content="github-pages-site landing">
 <title>Did You Notice the Conflict? A Hidden Direction for Conflict Awareness in LLMs</title>
 <!-- WEB-HEAD:START -->
 <meta name="description" content="ISCOL 2026 poster · Orr Meir Zwebner, Guy Bilitski, Kai Golan Hashiloni, Kfir Bar">
@@ -24,282 +23,58 @@
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
 <meta name="theme-color" content="#ffffff">
 <!-- WEB-HEAD:END -->
-
-<script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
 <style>
-/* ===== github-pages-site — LANDING mode (one animated screen).
-   Visual system: references/style.md. Desktop = fixed 1280x720 stage scaled to fit (letterboxed);
-   portrait / width<=700px = normal scrolling flow. Without JS everything is visible (no-js). ===== */
-:root{
-  --ink:#1b2a4a; --ink-2:#2c4170; --text:#1a1a1a; --muted:#5e6470;
-  --chip:#e9edf4; --chip-line:#d6dde8; --line:#e2e0d8; --bg:#ffffff;
-  --accent:#3b7dd8; --accent-2:#e8833a;
-  --title:'Open Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --k:1;                                   /* desktop auto-shrink factor (JS), 1 -> 0.7 */
-
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--title)}
-body{overflow:hidden;overscroll-behavior:none}
-a{color:inherit}
-
-/* ---------- desktop: fixed 1280x720 stage (px only) ---------- */
-#stage{position:fixed;top:0;left:0;width:1280px;height:720px;transform-origin:top left;
-       overflow:hidden;background:var(--bg)}
-.wrap{position:absolute;left:64px;right:64px;top:26px;bottom:22px;display:flex;flex-direction:column;
-      align-items:center}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%;flex:none}
-.title{min-height:calc(62px*var(--k))}
-.sub{margin-top:6px}
-.people{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:14px}
-.prow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px}
-.chip{display:inline-flex;align-items:center;white-space:nowrap;border-radius:6px;background:var(--chip);
-      border:1px solid var(--chip-line);color:var(--ink);font-family:var(--title);line-height:1.15;
-      text-decoration:none}
-.chip sup{font-size:.6em;margin-left:2px;align-self:flex-start;margin-top:.15em}
-.title .chip{font-size:calc(35px*var(--k));font-weight:700;padding:3px 10px}
-.sub .chip{font-size:calc(22px*var(--k));font-weight:700;padding:3px 7px}
-.people .chip{font-size:calc(17px*var(--k));font-weight:600;padding:2px 6px}
-a.chip:hover{border-color:var(--ink)}
-.chip.hy{margin:0 -4px}                     /* hyphen chip hugs its neighbours */
-.affil{margin-top:8px;font-size:14px;color:var(--muted);text-align:center;flex:none}
-.affil span+span::before{content:"\00b7";margin:0 .6em}
-.js .chip{opacity:0}
-.js .chip.in{animation:chippop .42s cubic-bezier(.2,1.5,.4,1) forwards}
-@keyframes chippop{0%{opacity:0;transform:scale(.6) translateY(8px)}60%{opacity:1}100%{opacity:1;transform:none}}
-
-/* hero image: fills the remaining height; contained, never cropped */
-.hero{position:relative;flex:1 1 auto;min-height:120px;width:100%;margin-top:14px}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.js .hero img{opacity:0;transition:opacity .55s ease}
-.js .hero.in img{opacity:1}
-.js .hero.wipe img{opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path 1.4s cubic-bezier(.4,0,.2,1)}
-.js .hero.wipe.in img{clip-path:inset(0 0 0 0)}
-
-/* actions: Start (filled) + hint, then outline link buttons */
-.start{margin-top:14px}
-.hint{margin-top:6px;min-height:18px;font-family:var(--mono);font-size:13px;color:var(--muted);
-      white-space:nowrap;text-align:center;flex:none}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;
-     border-radius:9px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);flex:none;
-     font-family:var(--title);font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;
-     transition:background .2s ease,color .2s ease}
-.btn svg{width:18px;height:18px;flex:none}
-.btn:hover{background:var(--ink);color:#fff}
-.btn:focus-visible,.replay:focus-visible,a.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.btn.icon{width:42px;padding:0}
-.btn.primary{background:var(--ink);color:#fff}
-.btn.primary:hover{background:var(--ink-2)}
-.js .late{opacity:0;pointer-events:none;transition:opacity .45s ease}
-.js .late.in{opacity:1;pointer-events:auto}
-
-/* logos: bottom corners of the stage (first left, last right, others between) */
-.logos{position:absolute;left:24px;right:24px;bottom:12px;display:flex;justify-content:space-between;
-       align-items:flex-end;pointer-events:none}
-.logo{pointer-events:auto;display:block}
-.logo img{height:48px;width:auto;display:block}
-
-.replay{position:absolute;top:22px;right:22px;width:36px;height:36px;z-index:5;display:flex;
-        align-items:center;justify-content:center;background:var(--bg);border:1.5px solid var(--ink);
-        border-radius:8px;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(20,30,50,.1);color:var(--ink)}
-.replay svg{width:20px;height:20px}
-.no-js .replay,.nomo .replay{display:none}
-
-/* ---------- portrait / narrow: normal scrolling flow (phones) ---------- */
-@media (orientation:portrait),(max-width:700px){
-  html,body{height:auto}
-  body{overflow-x:hidden;overflow-y:auto;position:relative}
-  #stage{position:static;width:auto;height:auto;transform:none!important;overflow:visible}
-  .wrap{position:static;max-width:640px;margin:0 auto;padding:22px 18px 30px}
-  .title{min-height:0;gap:6px;padding:0 44px}
-  .title .chip{font-size:25px;padding:2px 7px}
-  .sub{margin-top:12px;gap:6px 5px}
-  .sub .chip{font-size:17px;padding:2px 6px}
-  .people{margin-top:16px}
-  .prow{gap:8px 12px}
-  .people .chip{font-size:15px;padding:2px 5px}
-  .chip.hy{margin:0 -2px}
-  .hero{flex:none;min-height:0;margin-top:22px;cursor:zoom-in}
-  .hero img{position:static;width:100%;height:auto}
-  .start{margin-top:24px;width:100%;min-height:48px;height:auto;font-size:17px}
-  .hint{display:none}
-  .links{width:100%;gap:12px;margin-top:18px}
-  .links .btn{flex:1 1 100%;min-height:48px;height:auto;font-size:17px}
-  .links .btn.icon{flex:none;width:48px;height:48px}
-  .logos{position:static;justify-content:center;gap:28px;margin-top:30px;flex-wrap:wrap}
-  .logo img{height:44px}
-  .replay{top:14px;right:12px;width:44px;height:44px}
-}
-
-/* full-screen hero viewer (phone tap-to-enlarge) */
-.viewer{position:fixed;inset:0;z-index:1000;background:rgba(255,255,255,.98);display:none;touch-action:pinch-zoom}
-.viewer.open{display:block}
-.viewer img{position:absolute;left:50%;top:50%;display:block;max-width:none}
-.vclose{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--ink);
-        background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;z-index:2}
-
-/* reduced motion: final state at once */
-@media (prefers-reduced-motion:reduce){
-  .js .chip{opacity:1}.js .chip.in{animation:none}
-  .js .hero img,.js .late{transition:none}
-}
-.nomo .chip{opacity:1!important;animation:none!important}
-.nomo .hero img,.nomo .late{transition:none!important}
-.snap .hero img,.snap .late{transition:none!important}
-/* iscol-postbuild */
-.venue{margin-top:10px;font-family:var(--mono);font-size:15px;color:var(--muted)}
-.btn.soon{border-style:dashed;border-color:var(--chip-line);color:var(--muted);cursor:default;gap:8px}
-.btn.soon:hover{background:var(--bg);color:var(--muted)}
-.btn.soon .tag{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);
-  border:1px solid var(--chip-line);border-radius:5px;padding:1px 6px;background:var(--chip)}
-.wrap{bottom:42px}
-.logos .fund{flex:1 1 auto;align-self:flex-end;margin:0 24px -4px;font-size:12px;line-height:1.3}
-@media (orientation:portrait),(max-width:700px){
-  .venue{margin-top:14px;font-size:15px}
-  .btn.soon .tag{font-size:14px}
-  .logos .fund{order:3;flex:1 1 100%;margin:4px 0 0;font-size:14px}
-}
+:root{--ink:#1b2a4a;--muted:#5a6478;--line:#d5dae3;--bg:#ffffff;--accent:#1b2a4a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Open Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:56px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));text-align:center}
+h1{margin:0;font-size:clamp(28px,4.4vw,44px);line-height:1.18;font-weight:700;text-wrap:balance}
+h1 .sub{display:block;font-weight:600;font-size:.72em;color:var(--muted);margin-top:8px}
+.authors{margin:22px 0 0;font-size:19px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 26px}
+.authors span{display:inline-block}
+.affil,.venue{margin:4px 0 0;color:var(--muted);font-size:15px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.btn svg{width:18px;height:18px}
+a.btn:hover,a.btn:focus-visible{background:var(--ink);color:#fff}
+.btn.soon{border-style:dashed;border-color:var(--line);color:var(--muted)}
+.btn .tag{font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+figure{margin:40px 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+figcaption{margin-top:10px;color:var(--muted);font-size:14px}
+footer{max-width:1040px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer img{height:52px;width:auto}
+footer p{flex:1 1 300px;margin:0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:600px){main{padding-top:32px}footer{justify-content:center}footer p{order:3}}
+.rise{animation:rise .5s ease-out both}
+.d1{animation-delay:.25s}.d2{animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
 </style>
 </head>
-<body>
-<div id="stage">
-  <button class="replay late l2" type="button" aria-label="Replay animation">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg>
-  </button>
-  <main class="wrap">
-    <h1 class="chips title"><span class="chip">Did</span><span class="chip">You</span><span class="chip">Notice</span><span class="chip">the</span><span class="chip">Conflict?</span></h1>
-    <p class="chips sub"><span class="chip">A</span><span class="chip">Hidden</span><span class="chip">Direction</span><span class="chip">for</span><span class="chip">Conflict</span><span class="chip">Awareness</span><span class="chip">in</span><span class="chip">LLMs</span></p>
-    <div class="chips people"><div class="prow"><span class="chip">Orr Meir Zwebner</span><span class="chip">Guy Bilitski</span><span class="chip">Kai Golan Hashiloni</span><span class="chip">Kfir Bar</span></div></div>
-    <p class="affil venue late">ISCOL 2026 poster</p>
-
-    <figure class="hero"><img src="img/methodology-scheme.png" alt="Methodology scheme: CLECK qualification, conflict and conflict + instruction prompts, LLM judge, probing, steering vector, test sets (CLECK test, NatConfQA, CONFLICTS) and controls" width="2400" height="1200"></figure>
-
-    <nav class="links" aria-label="Links"><span class="btn soon late l2" role="link" aria-disabled="true" aria-label="Paper (coming soon)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>Paper<span class="tag">coming soon</span></span><span class="btn soon late l2" role="link" aria-disabled="true" aria-label="Code (coming soon)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code<span class="tag">coming soon</span></span><span class="btn soon late l2" role="link" aria-disabled="true" aria-label="Slides (coming soon)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/><polygon points="10 7 15 9.5 10 12 10 7"/></svg>Slides<span class="tag">coming soon</span></span></nav>
-  </main>
-  <div class="logos"><span class="logo"><img src="img/logo-reichman.png" alt="Reichman University" width="2253" height="670"></span><p class="affil fund late l2">This study is supported in part by the European Research Council (Intellexus, Project No. 101118558).</p><span class="logo"><img src="img/logo-intellexus.png" alt="Intellexus" width="506" height="211"></span></div>
-</div>
-<script type="application/json" id="site-config">{"timeline": {}, "start": null}</script>
-<script>
-(function(){
-  var C=JSON.parse(document.getElementById('site-config').textContent||'{}');
-  var root=document.documentElement, body=document.body;
-  var stage=document.getElementById('stage'), wrap=stage.querySelector('.wrap');
-  var mq=window.matchMedia('(orientation: portrait), (max-width: 700px)');
-  function portrait(){ return mq.matches; }
-
-  /* ---- fit the 1280x720 stage to the layout viewport (pinch-zoom independent) ---- */
-  function shrink(){
-    var k=1; root.style.setProperty('--k','1');
-    if(portrait()) return;
-    while(wrap.scrollHeight>wrap.clientHeight+1 && k>0.71){ k-=0.05; root.style.setProperty('--k',k.toFixed(2)); }
-  }
-  function fit(){
-    if(portrait()){ stage.style.transform=''; root.style.setProperty('--k','1'); return; }
-    var de=document.documentElement, W=de.clientWidth||innerWidth, H=de.clientHeight||innerHeight;
-    var s=Math.min(W/1280,H/720);
-    stage.style.transform='translate('+((W-1280*s)/2)+'px,'+((H-720*s)/2)+'px) scale('+s+')';
-  }
-  function refit(){ fit(); shrink(); layoutViewer(); }
-  addEventListener('resize',refit);
-  addEventListener('orientationchange',function(){ refit(); setTimeout(refit,250); });
-  if(window.visualViewport) visualViewport.addEventListener('resize',fit);
-  if(mq.addEventListener) mq.addEventListener('change',refit); else if(mq.addListener) mq.addListener(refit);
-
-  /* ---- timeline (ms); defaults reproduce the paper site: 300 / 80 / 150 ms per chip ---- */
-  var tl={title_step:300,title_max:2100,sub_step:80,people_step:150,gap:200,hero_gap:450,start_gap:1000,links_gap:500};
-  for(var key in (C.timeline||{})) tl[key]=C.timeline[key];
-  var q=function(s){ return [].slice.call(stage.querySelectorAll(s)); };
-  var tChips=q('.title .chip'), sChips=q('.sub .chip'), pChips=q('.people .chip');
-  var allChips=tChips.concat(sChips,pChips);
-  var hero=stage.querySelector('.hero'), lates=q('.late');
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timers=[];
-  function T(fn,ms){ timers.push(setTimeout(fn,ms)); }
-  function on(el){ return function(){ el.classList.add('in'); }; }
-  function finalState(){
-    allChips.forEach(function(c){ c.classList.add('in'); });
-    if(hero) hero.classList.add('in');
-    lates.forEach(function(c){ c.classList.add('in'); });
-    body.setAttribute('data-anim','done');
-  }
-  function reset(){
-    body.classList.add('snap'); body.removeAttribute('data-anim');
-    allChips.forEach(function(c){ c.classList.remove('in'); });
-    if(hero) hero.classList.remove('in');
-    lates.forEach(function(c){ c.classList.remove('in'); });
-    void body.offsetWidth; body.classList.remove('snap');
-  }
-  function play(){
-    timers.forEach(clearTimeout); timers=[];
-    if(reduce){ body.classList.add('nomo'); finalState(); return; }
-    reset();
-    var t=0, n=tChips.length, step=Math.min(tl.title_step, tl.title_max/Math.max(n-1,1));
-    tChips.forEach(function(c,i){ T(on(c), i*step); });
-    t=n?(n-1)*step+tl.gap:0;
-    sChips.forEach(function(c,i){ T(on(c), t+i*tl.sub_step); });
-    if(sChips.length) t+=(sChips.length-1)*tl.sub_step+tl.gap;
-    pChips.forEach(function(c,i){ T(on(c), t+i*tl.people_step); });
-    if(pChips.length) t+=(pChips.length-1)*tl.people_step;
-    var tHero=t+tl.hero_gap;
-    if(hero) T(on(hero), tHero);
-    var tStart=tHero+tl.start_gap;
-    T(function(){ lates.forEach(function(c){ if(!c.classList.contains('l2')) c.classList.add('in'); }); }, tStart);
-    var tLinks=tStart+(stage.querySelector('.start')?tl.links_gap:0);
-    T(function(){ lates.forEach(function(c){ if(c.classList.contains('l2')) c.classList.add('in'); }); }, tLinks);
-    T(function(){ body.setAttribute('data-anim','done'); }, tLinks+500);
-  }
-  stage.querySelector('.replay').addEventListener('click',function(e){ e.stopPropagation(); play(); });
-
-  /* ---- Start (deck) navigation: button, optional click-anywhere and keys on desktop ---- */
-  var S=C.start||null;
-  function go(){ if(S&&S.href) window.location.href=S.href; }
-  if(S&&S.href){
-    if(S.keys!==false) document.addEventListener('keydown',function(e){
-      if(viewer&&viewer.classList.contains('open')) return;
-      if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); go(); }
-    });
-    if(S.click_anywhere!==false) document.addEventListener('click',function(e){
-      if(portrait()||e.target.closest('a,button,.viewer')) return;
-      go();
-    });
-  }
-
-  /* ---- phone: tap the hero to open a full-screen viewer (wide images rotate) ---- */
-  var viewer=null, vimg=null;
-  function layoutViewer(){
-    if(!viewer||!viewer.classList.contains('open')) return;
-    var W=innerWidth, H=innerHeight, m=16, r=vimg.naturalWidth/Math.max(vimg.naturalHeight,1)||3;
-    var rot=H>W&&r>1.3, L;
-    if(rot){ L=Math.min(H-2*m-56, r*(W-2*m)); } else { L=Math.min(W-2*m, r*(H-2*m-56)); }
-    vimg.style.width=L+'px'; vimg.style.height=(L/r)+'px';
-    vimg.style.transform='translate(-50%,-50%)'+(rot?' rotate(90deg)':'');
-  }
-  function closeViewer(){ if(viewer) viewer.classList.remove('open'); }
-  if(hero) hero.addEventListener('click',function(e){
-    if(!portrait()) return; e.stopPropagation();
-    if(!viewer){
-      var src=hero.querySelector('img');
-      viewer=document.createElement('div'); viewer.className='viewer'; viewer.setAttribute('role','dialog');
-      viewer.setAttribute('aria-label',src.alt||'Image, enlarged');
-      vimg=document.createElement('img'); vimg.src=src.currentSrc||src.src; vimg.alt=src.alt;
-      var x=document.createElement('button'); x.className='vclose'; x.type='button';
-      x.setAttribute('aria-label','Close'); x.textContent='✕';
-      viewer.appendChild(vimg); viewer.appendChild(x); body.appendChild(viewer);
-      viewer.addEventListener('click',function(ev){ ev.stopPropagation(); if(ev.target!==vimg) closeViewer(); });
-    }
-    viewer.classList.add('open'); layoutViewer();
-  });
-  addEventListener('keydown',function(e){ if(e.key==='Escape') closeViewer(); });
-
-  refit();
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(refit);
-  play();
-})();
-</script>
+<body data-anim="done">
+<main>
+  <h1 class="rise">Did You Notice the Conflict?<span class="sub">A Hidden Direction for Conflict Awareness in LLMs</span></h1>
+  <p class="authors rise d1"><span>Orr Meir Zwebner</span><span>Guy Bilitski</span><span>Kai Golan Hashiloni</span><span>Kfir Bar</span></p>
+  <p class="venue">ISCOL 2026 poster</p>
+  <nav class="links" aria-label="Links">
+    <span class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>Paper<span class="tag">coming soon</span></span>
+    <span class="btn soon" aria-disabled="true"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code<span class="tag">coming soon</span></span>
+    <!--SLIDES--><span class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/><polygon points="10 7 15 9.5 10 12 10 7"/></svg>Slides<span class="tag">coming soon</span></span><!--/SLIDES-->
+  </nav>
+  <figure class="rise d2">
+    <img src="img/methodology-scheme.png" alt="Methodology scheme: CLECK qualification, conflict and conflict + instruction prompts, LLM judge, probing, steering vector, test sets (CLECK test, NatConfQA, CONFLICTS) and controls" width="2400" height="1200">
+    <figcaption>Method overview.</figcaption>
+  </figure>
+</main>
+<footer>
+  <img src="img/logo-reichman.png" alt="Reichman University" width="2253" height="670">
+  <p>This study is supported in part by the European Research Council (Intellexus, Project No. 101118558).</p>
+  <img src="img/logo-intellexus.png" alt="Intellexus" width="506" height="211">
+</footer>
 </body>
 </html>

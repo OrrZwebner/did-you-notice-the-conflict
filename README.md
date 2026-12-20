@@ -4,4 +4,4 @@ ISCOL 2026 poster · Orr Meir Zwebner, Guy Bilitski, Kai Golan Hashiloni, Kfir B
 
 Live site: https://orrzwebner.github.io/did-you-notice-the-conflict/
 
-Static site generated from `site.json` with the `github-pages-site` skill; served by GitHub Pages from the repository root.
+Plain static page (hand-written index.html, no build step); served by GitHub Pages from the repository root.
