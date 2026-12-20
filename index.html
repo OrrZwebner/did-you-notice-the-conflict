@@ -27,29 +27,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
 <style>
-:root{--ink:#1b2a4a;--muted:#5a6478;--line:#d5dae3;--bg:#ffffff;--accent:#1b2a4a}
+:root{--ink:#1b2a4a;--muted:#5a6478;--line:#d5dae3;--bg:#ffffff}
 *{box-sizing:border-box}
+html,body{height:100%}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Open Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-main{max-width:1040px;margin:0 auto;padding:56px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));text-align:center}
-h1{margin:0;font-size:clamp(28px,4.4vw,44px);line-height:1.18;font-weight:700;text-wrap:balance}
-h1 .sub{display:block;font-weight:600;font-size:.72em;color:var(--muted);margin-top:8px}
-.authors{margin:22px 0 0;font-size:19px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 26px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Open Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  display:flex;flex-direction:column;min-height:100dvh;height:100dvh}
+main{flex:1 1 auto;min-height:0;width:100%;max-width:1180px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;
+  padding:clamp(14px,3.2vh,36px) max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left))}
+h1{margin:0;font-size:clamp(24px,min(4.2vw,5.4vh),44px);line-height:1.15;font-weight:700;text-wrap:balance}
+h1 .sub{display:block;font-weight:600;font-size:.7em;color:var(--muted);margin-top:4px}
+.authors{margin:clamp(8px,1.6vh,18px) 0 0;font-size:clamp(15px,2.2vh,19px);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 26px}
 .authors span{display:inline-block}
-.affil,.venue{margin:4px 0 0;color:var(--muted);font-size:15px}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px 0 0}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+figure{flex:1 1 auto;min-height:0;width:100%;margin:clamp(10px,2.2vh,26px) 0 0;display:flex;justify-content:center;align-items:center}
+figure img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:1px solid var(--line);border-radius:6px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:clamp(10px,2vh,22px) 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
 .btn svg{width:18px;height:18px}
 a.btn:hover,a.btn:focus-visible{background:var(--ink);color:#fff}
 .btn.soon{border-style:dashed;border-color:var(--line);color:var(--muted)}
 .btn .tag{font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:0 6px}
-figure{margin:40px 0 0}
-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
-figcaption{margin-top:10px;color:var(--muted);font-size:14px}
-footer{max-width:1040px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer img{height:52px;width:auto}
-footer p{flex:1 1 300px;margin:0;color:var(--muted);font-size:14px;text-align:center}
-@media (max-width:600px){main{padding-top:32px}footer{justify-content:center}footer p{order:3}}
+footer{flex:0 0 auto;width:100%;max-width:1180px;margin:0 auto;padding:8px max(20px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+  border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+footer img{height:clamp(28px,5vh,44px);width:auto}
+footer p{flex:1 1 auto;margin:0;color:var(--muted);font-size:14px;text-align:center;line-height:1.35}
+@media (max-width:640px){main{justify-content:center}figure{flex:0 1 auto}footer{flex-wrap:wrap;justify-content:center;gap:6px 24px}footer p{order:3;flex-basis:100%}.links{gap:8px}.btn{padding:6px 12px;font-size:15px}.btn .tag{display:none}}
 .rise{animation:rise .5s ease-out both}
 .d1{animation-delay:.25s}.d2{animation-delay:.5s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -60,16 +62,14 @@ footer p{flex:1 1 300px;margin:0;color:var(--muted);font-size:14px;text-align:ce
 <main>
   <h1 class="rise">Did You Notice the Conflict?<span class="sub">A Hidden Direction for Conflict Awareness in LLMs</span></h1>
   <p class="authors rise d1"><span>Orr Meir Zwebner</span><span>Guy Bilitski</span><span>Kai Golan Hashiloni</span><span>Kfir Bar</span></p>
-  <p class="venue">ISCOL 2026 poster</p>
+  <figure class="rise d2">
+    <img src="img/methodology-scheme.png" alt="Methodology scheme: CLECK qualification, conflict and conflict + instruction prompts, LLM judge, probing, steering vector, test sets (CLECK test, NatConfQA, CONFLICTS) and controls" width="2400" height="1200">
+  </figure>
   <nav class="links" aria-label="Links">
     <span class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>Paper<span class="tag">coming soon</span></span>
     <span class="btn soon" aria-disabled="true"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code<span class="tag">coming soon</span></span>
     <!--SLIDES--><span class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/><polygon points="10 7 15 9.5 10 12 10 7"/></svg>Slides<span class="tag">coming soon</span></span><!--/SLIDES-->
   </nav>
-  <figure class="rise d2">
-    <img src="img/methodology-scheme.png" alt="Methodology scheme: CLECK qualification, conflict and conflict + instruction prompts, LLM judge, probing, steering vector, test sets (CLECK test, NatConfQA, CONFLICTS) and controls" width="2400" height="1200">
-    <figcaption>Method overview.</figcaption>
-  </figure>
 </main>
 <footer>
   <img src="img/logo-reichman.png" alt="Reichman University" width="2253" height="670">
